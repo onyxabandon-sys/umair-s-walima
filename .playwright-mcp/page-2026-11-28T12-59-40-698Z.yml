@@ -1,0 +1,80 @@
+- generic [ref=e1]:
+  - generic [ref=e2]:
+    - generic [ref=e20]:
+      - generic [ref=e3]:
+        - generic [ref=e4] [cursor=pointer]
+        - generic:
+          - generic:
+            - paragraph: With the blessings of Allah Almighty
+            - generic: ♥
+            - heading "Muhammad Umair Arif" [level=1]
+            - paragraph: "&"
+            - heading "Daughter of" [level=1]
+            - paragraph: Basharat Ali
+        - generic: SCROLL
+      - generic [ref=e21]:
+        - generic [ref=e23]:
+          - generic [ref=e24]: ♥
+          - paragraph [ref=e29]: With the blessings of Allah Almighty, we cordially invite you to join us for the Mehndi, Baraat, and Walima celebrations.
+          - generic [ref=e30]: ♥
+        - generic [ref=e36]:
+          - heading "Wedding celebrations" [level=2] [ref=e37]
+          - paragraph [ref=e38]: Three joyful gatherings, each with its own special moment.
+          - group [ref=e39]:
+            - generic "Unfold the celebrations Tap to reveal the event details −" [active] [ref=e78] [cursor=pointer]:
+              - generic [aria-hidden] [ref=e41]: ✦
+              - generic [ref=e42]: Unfold the celebrations
+              - generic [ref=e43]: Tap to reveal the event details
+              - text: −
+            - generic [ref=e79]:
+              - article [ref=e80]:
+                - generic [ref=e81]:
+                  - paragraph [ref=e82]: Celebration 1
+                  - heading "Mehndi" [level=3] [ref=e83]
+                  - paragraph [ref=e84]: Tuesday, 5 January 2027
+                  - paragraph [ref=e85]: Join us for an evening of henna, music, and celebration.
+              - article [ref=e86]:
+                - generic [ref=e87]:
+                  - paragraph [ref=e88]: Celebration 2
+                  - heading "Baraat" [level=3] [ref=e89]
+                  - paragraph [ref=e90]: Wednesday, 6 January 2027
+                  - paragraph [ref=e91]: Celebrate the wedding day as our families come together.
+              - article [ref=e92]:
+                - generic [ref=e93]:
+                  - paragraph [ref=e94]: Celebration 3
+                  - heading "Walima" [level=3] [ref=e95]
+                  - paragraph [ref=e96]: Thursday, 7 January 2027
+                  - paragraph [ref=e97]: 10:00 PM
+                  - paragraph [ref=e98]: Join us for dinner as we celebrate the newlyweds.
+                  - generic [ref=e108]:
+                    - paragraph [ref=e109]: Walima venue
+                    - heading "Atlantis Banquet" [level=4] [ref=e110]
+                    - paragraph [ref=e111]: Crossing Korangi, Karachi
+                    - link "View directions" [ref=e112] [cursor=pointer]:
+                      - /url: https://www.google.com/maps/search/?api=1&query=Atlantis+Banquet%2C+Crossing+Korangi%2C+Karachi
+        - generic [ref=e46]:
+          - generic [ref=e47]:
+            - heading "Counting Down to Forever" [level=2] [ref=e48]
+            - generic [ref=e49]: ♥
+          - generic [ref=e53]:
+            - generic [ref=e54]:
+              - generic [ref=e55]: "40"
+              - generic [ref=e57]: Days
+            - generic [ref=e58]:
+              - generic [ref=e59]: "04"
+              - generic [ref=e61]: Hours
+            - generic [ref=e62]:
+              - generic [ref=e63]: "00"
+              - generic [ref=e65]: Minutes
+            - generic [ref=e66]:
+              - generic [ref=e67]: "19"
+              - generic [ref=e69]: Seconds
+        - contentinfo [ref=e71]:
+          - paragraph [ref=e72]: Your gracious presence will make our celebrations more special.
+    - group "Dev data preview" [ref=e5]:
+      - button "Demo data" [pressed] [ref=e6] [cursor=pointer]
+      - button "Worst case" [ref=e7] [cursor=pointer]
+      - button "Empty" [ref=e8] [cursor=pointer]
+      - button "One" [ref=e9] [cursor=pointer]
+  - button "Open Next.js Dev Tools" [ref=e15] [cursor=pointer]
+  - alert [ref=e19]

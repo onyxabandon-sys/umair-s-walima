@@ -1,0 +1,55 @@
+- generic [active] [ref=f2e1]:
+  - generic [ref=f2e2]:
+    - generic [ref=f2e20]:
+      - generic [ref=f2e3]:
+        - generic [ref=f2e4] [cursor=pointer]
+        - generic:
+          - generic:
+            - paragraph: With the blessings of Allah Almighty
+            - generic: ♥
+            - heading "Christopher Alexander Montgomery III" [level=1]
+            - paragraph: Son of Konstantin Oberhauser-Wettstein
+            - paragraph: "&"
+            - heading "نور الهدى عبد الرحمن" [level=1]
+            - paragraph: Aleksandra Wiśniewska-Kowalczyk
+        - generic: SCROLL
+      - generic [ref=f2e21]:
+        - generic [ref=f2e23]:
+          - generic [ref=f2e24]: ♥
+          - paragraph [ref=f2e29]: We warmly invite our friends and family to join us for a joyful celebration filled with music, blessings, and memorable moments. We warmly invite our friends and family to join us for a joyful celebration filled with music, blessings, and memorable moments. We warmly invite our friends and family to join us for a joyful celebration filled with music, blessings, and memorable moments. We warmly invite our friends and family to join us for a joyful celebration filled with music, blessings, and memorable moments. We warmly invite our friends and family to join us for a joyful celebration filled with music, blessings, and memorable moments. We warmly invite our friends and family to join us for a joyful celebration filled with music, blessings, and memorable moments. We warmly invite our friends and family to join us for a joyful celebration filled with music, blessings, and memorable moments. We warmly invite our friends and family to join us for a joyful celebration filled with music, blessings, and memorable moments. We warmly invite our friends and family to join us for a joyful celebration filled with music, blessings, and memorable moments. We warmly invite our friends and family to join us for a joyful celebration filled with music, blessings, and memorable moments. We warmly invite our friends and family to join us for a joyful celebration filled with music, blessings, and memorable moments. We warmly invite our friends and family to join us for a joyful celebration filled with music, blessings, and memorable moments.
+          - generic [ref=f2e30]: ♥
+        - generic [ref=f2e36]:
+          - heading "Wedding celebrations" [level=2] [ref=f2e37]
+          - paragraph [ref=f2e38]: Three joyful gatherings, each with its own special moment.
+          - group [ref=f2e39]:
+            - generic "Unfold the celebrations Tap to reveal the event details +" [ref=f2e40] [cursor=pointer]:
+              - generic [aria-hidden] [ref=f2e41]: ✦
+              - generic [ref=f2e42]: Unfold the celebrations
+              - generic [ref=f2e43]: Tap to reveal the event details
+              - text: +
+        - generic [ref=f2e46]:
+          - generic [ref=f2e47]:
+            - heading "Counting Down to Forever" [level=2] [ref=f2e48]
+            - generic [ref=f2e49]: ♥
+          - generic [ref=f2e53]:
+            - generic [ref=f2e54]:
+              - generic [ref=f2e55]: "40"
+              - generic [ref=f2e57]: Days
+            - generic [ref=f2e58]:
+              - generic [ref=f2e59]: "03"
+              - generic [ref=f2e61]: Hours
+            - generic [ref=f2e62]:
+              - generic [ref=f2e63]: "56"
+              - generic [ref=f2e65]: Minutes
+            - generic [ref=f2e66]:
+              - generic [ref=f2e67]: "46"
+              - generic [ref=f2e69]: Seconds
+        - contentinfo [ref=f2e71]:
+          - paragraph [ref=f2e72]: We warmly invite our friends and family to join us for a joyful celebration filled with music, blessings, and memorable moments. We warmly invite our friends and family to join us for a joyful celebration filled with music, blessings, and memorable moments. We warmly invite our friends and family to join us for a joyful celebration filled with music, blessings, and memorable moments. We warmly invite our friends and family to join us for a joyful celebration filled with music, blessings, and memorable moments. We warmly invite our friends and family to join us for a joyful celebration filled with music, blessings, and memorable moments. We warmly invite our friends and family to join us for a joyful celebration filled with music, blessings, and memorable moments. We warmly invite our friends and family to join us for a joyful celebration filled with music, blessings, and memorable moments. We warmly invite our friends and family to join us for a joyful celebration filled with music, blessings, and memorable moments. We warmly invite our friends and family to join us for a joyful celebration filled with music, blessings, and memorable moments. We warmly invite our friends and family to join us for a joyful celebration filled with music, blessings, and memorable moments. We warmly invite our friends and family to join us for a joyful celebration filled with music, blessings, and memorable moments. We warmly invite our friends and family to join us for a joyful celebration filled with music, blessings, and memorable moments.
+    - group "Dev data preview" [ref=f2e5]:
+      - button "Demo data" [ref=f2e6] [cursor=pointer]
+      - button "Worst case" [pressed] [ref=f2e7] [cursor=pointer]
+      - button "Empty" [ref=f2e8] [cursor=pointer]
+      - button "One" [ref=f2e9] [cursor=pointer]
+  - button "Open Next.js Dev Tools" [ref=f2e15] [cursor=pointer]
+  - alert [ref=f2e19]

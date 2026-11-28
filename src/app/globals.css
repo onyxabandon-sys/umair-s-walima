@@ -1,0 +1,1077 @@
+@import "tailwindcss";
+
+/* ===== RESET ===== */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Cormorant Garamond', serif;
+    background: #FBE9EC;
+    color: #3D0E1A;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar {
+    width: 6px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: hsla(340, 60%, 50%, 0.3);
+    border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: hsla(340, 60%, 50%, 0.5);
+}
+
+/* ===== TEMPLATE DESKTOP CENTERING ===== */
+@media (min-width: 768px) {
+  .generic-invitation {
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+    box-shadow: 0 0 80px rgba(0,0,0,0.2);
+  }
+}
+
+/* Rose Gold Blush event details */
+.rose-gold-events__heading {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(2rem, 7vw, 2.7rem);
+  font-weight: 400;
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+
+.rose-gold-events__intro {
+  max-width: 32ch;
+  margin: 0 auto 24px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+
+.rose-gold-events__reveal {
+  text-align: left;
+}
+
+.rose-gold-events__trigger {
+  position: relative;
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 68px;
+  padding: 12px 16px;
+  border: 1px solid;
+  border-radius: 18px;
+  box-shadow: 0 8px 22px rgba(139, 84, 54, 0.1);
+  cursor: pointer;
+  list-style: none;
+  transition: box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.rose-gold-events__trigger::-webkit-details-marker {
+  display: none;
+}
+
+.rose-gold-events__trigger::after {
+  content: "+";
+  grid-column: 3;
+  grid-row: 1;
+  align-self: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.7rem;
+  line-height: 1;
+}
+
+.rose-gold-events__reveal[open] > .rose-gold-events__trigger::after {
+  content: "−";
+}
+
+.rose-gold-events__trigger:focus-visible {
+  outline: 3px solid rgba(139, 84, 54, 0.55);
+  outline-offset: 3px;
+}
+
+.rose-gold-events__trigger:hover {
+  box-shadow: 0 10px 26px rgba(139, 84, 54, 0.16);
+}
+
+.rose-gold-events__seal {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border: 1px solid rgba(139, 84, 54, 0.5);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 25%, #fff8f1, #d6a58d 75%);
+  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.4);
+  color: #8b5436;
+  font-size: 1.1rem;
+  transition: transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.rose-gold-events__reveal[open] .rose-gold-events__seal {
+  transform: rotate(45deg) scale(1.04);
+}
+
+.rose-gold-events__trigger-label {
+  min-width: 0;
+  font-family: 'Playfair Display', serif;
+  font-size: 0.96rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.rose-gold-events__trigger-hint {
+  grid-column: 2;
+  grid-row: 2;
+  margin-top: -8px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.82rem;
+  line-height: 1.3;
+  opacity: 0.78;
+}
+
+.rose-gold-events__open-state {
+  display: none;
+}
+
+.rose-gold-events__reveal[open] .rose-gold-events__closed-state {
+  display: none;
+}
+
+.rose-gold-events__reveal[open] .rose-gold-events__open-state {
+  display: inline;
+}
+
+.rose-gold-event-list {
+  display: grid;
+  gap: 16px;
+  margin-top: 22px;
+  animation: rose-gold-reveal 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.rose-gold-event {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid rgba(184, 122, 94, 0.3);
+  border-radius: 22px;
+  background: linear-gradient(145deg, #fffaf7, #f3e4dc);
+  box-shadow: 0 9px 24px rgba(111, 71, 54, 0.09);
+}
+
+.rose-gold-event::after {
+  position: absolute;
+  z-index: 2;
+  inset: 9px;
+  border: 1px solid rgba(184, 122, 94, 0.2);
+  border-radius: 15px;
+  content: "";
+  pointer-events: none;
+}
+
+.rose-gold-event__ambient {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  opacity: 0.8;
+  background-size: 145% 145%;
+  animation: rose-gold-background-drift 20s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.rose-gold-event--mehndi .rose-gold-event__ambient {
+  background-image:
+    repeating-radial-gradient(circle at 92% 12%, rgba(184, 122, 94, 0.12) 0 1px, transparent 1px 12px),
+    radial-gradient(ellipse at 88% 14%, rgba(225, 168, 142, 0.44), transparent 35%),
+    linear-gradient(130deg, #fff9f5, #f2ddd5 58%, #f7ebe4);
+}
+
+.rose-gold-event--baraat .rose-gold-event__ambient {
+  background-image:
+    radial-gradient(ellipse at 75% -5%, rgba(205, 151, 126, 0.42) 0 24%, transparent 25%),
+    repeating-linear-gradient(130deg, transparent 0 25px, rgba(184, 122, 94, 0.06) 26px 27px),
+    linear-gradient(120deg, #fffaf7, #f0ded6 60%, #f8eee8);
+}
+
+.rose-gold-event--walima .rose-gold-event__ambient {
+  background-image:
+    radial-gradient(circle at 14% 18%, rgba(227, 184, 165, 0.48) 0 2px, transparent 3px),
+    radial-gradient(circle at 84% 78%, rgba(184, 122, 94, 0.2), transparent 28%),
+    linear-gradient(135deg, #fff9f5, #f2e2da 55%, #f8eee8);
+  background-size: 38px 38px, 100% 100%, 100% 100%;
+}
+
+.rose-gold-event__content {
+  position: relative;
+  z-index: 1;
+  padding: 24px 22px;
+  text-align: center;
+}
+
+.rose-gold-event__eyebrow,
+.rose-gold-event__label {
+  color: #a66c52;
+  font-family: 'Playfair Display', serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.rose-gold-event__eyebrow {
+  margin-bottom: 5px;
+}
+
+.rose-gold-event h3 {
+  color: #74462f;
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(1.8rem, 7vw, 2.25rem);
+  font-weight: 500;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.rose-gold-event__date,
+.rose-gold-event__time {
+  color: #694b3d;
+  font-family: 'Playfair Display', serif;
+  font-size: 0.93rem;
+  font-weight: 500;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.rose-gold-event__date {
+  margin-top: 10px;
+}
+
+.rose-gold-event__description {
+  max-width: 35ch;
+  margin: 12px auto 0;
+  color: #80695e;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.04rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.rose-gold-venue {
+  display: grid;
+  gap: 16px;
+  margin-top: 18px;
+  padding-top: 17px;
+  border-top: 1px solid rgba(184, 122, 94, 0.28);
+}
+
+.rose-gold-map {
+  position: relative;
+  min-height: 116px;
+  overflow: hidden;
+  border: 1px solid rgba(184, 122, 94, 0.3);
+  border-radius: 16px;
+  background-color: rgba(255, 250, 247, 0.75);
+  background-image:
+    linear-gradient(34deg, transparent 45%, rgba(212, 178, 160, 0.22) 46% 48%, transparent 49%),
+    linear-gradient(145deg, transparent 42%, rgba(212, 178, 160, 0.25) 43% 46%, transparent 47%),
+    repeating-linear-gradient(0deg, transparent 0 27px, rgba(184, 122, 94, 0.1) 28px 29px),
+    repeating-linear-gradient(90deg, transparent 0 31px, rgba(184, 122, 94, 0.1) 32px 33px);
+}
+
+.rose-gold-map__road {
+  position: absolute;
+  height: 11px;
+  border-top: 1px solid rgba(184, 122, 94, 0.2);
+  border-bottom: 1px solid rgba(184, 122, 94, 0.2);
+  background: rgba(255, 252, 250, 0.82);
+}
+
+.rose-gold-map__road--one {
+  top: 33%;
+  left: -8%;
+  width: 115%;
+  transform: rotate(-12deg);
+}
+
+.rose-gold-map__road--two {
+  top: 66%;
+  left: 12%;
+  width: 104%;
+  transform: rotate(18deg);
+}
+
+.rose-gold-map__route {
+  position: absolute;
+  top: 57%;
+  left: 20%;
+  width: 56%;
+  border-top: 2px dashed #a66c52;
+  transform: rotate(-17deg);
+  transform-origin: left center;
+  animation: rose-gold-route-glow 2.8s ease-in-out infinite alternate;
+}
+
+.rose-gold-map__start,
+.rose-gold-map__destination {
+  position: absolute;
+  z-index: 1;
+}
+
+.rose-gold-map__start {
+  top: 62%;
+  left: 15%;
+  width: 9px;
+  height: 9px;
+  border: 2px solid #a66c52;
+  border-radius: 50%;
+  background: #fffaf7;
+}
+
+.rose-gold-map__destination {
+  top: 25%;
+  right: 16%;
+  display: grid;
+  justify-items: center;
+  width: 30px;
+}
+
+.rose-gold-map__roof {
+  width: 22px;
+  height: 14px;
+  border: 1px solid #a66c52;
+  border-bottom: 0;
+  border-radius: 12px 12px 0 0;
+  background: #e6c0ad;
+}
+
+.rose-gold-map__building {
+  width: 26px;
+  height: 20px;
+  border: 1px solid #a66c52;
+  border-radius: 2px 2px 6px 6px;
+  background: #fff7f1;
+}
+
+.rose-gold-venue__copy h4 {
+  margin-top: 4px;
+  color: #74462f;
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.rose-gold-event__address {
+  margin-top: 3px;
+  color: #80695e;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.98rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.rose-gold-venue__copy a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 10px;
+  padding: 8px 18px;
+  border: 1px solid #a66c52;
+  border-radius: 999px;
+  color: #74462f;
+  font-family: 'Playfair Display', serif;
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 180ms ease, background-color 180ms ease;
+}
+
+.rose-gold-venue__copy a:hover {
+  color: #fffaf7;
+  background: #8b5436;
+}
+
+.rose-gold-venue__copy a:focus-visible {
+  outline: 3px solid rgba(139, 84, 54, 0.55);
+  outline-offset: 3px;
+}
+
+.rose-gold-events__empty {
+  padding: 24px 18px;
+  border: 1px dashed rgba(184, 122, 94, 0.5);
+  border-radius: 18px;
+  color: #80695e;
+  font-family: 'Cormorant Garamond', serif;
+  text-align: center;
+}
+
+@keyframes rose-gold-reveal {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes rose-gold-background-drift {
+  from { background-position: 0% 0%; }
+  to { background-position: 100% 100%; }
+}
+
+@keyframes rose-gold-route-glow {
+  from { opacity: 0.55; }
+  to { opacity: 1; }
+}
+
+@media (max-width: 360px) {
+  .rose-gold-events__trigger {
+    grid-template-columns: 36px minmax(0, 1fr) 16px;
+    gap: 9px;
+    padding-inline: 12px;
+  }
+
+  .rose-gold-events__seal {
+    width: 36px;
+    height: 36px;
+  }
+
+  .rose-gold-events__trigger-label {
+    font-size: 0.88rem;
+  }
+
+  .rose-gold-events__trigger-hint {
+    font-size: 0.76rem;
+  }
+
+  .rose-gold-event__content {
+    padding: 21px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rose-gold-events__trigger,
+  .rose-gold-events__seal,
+  .rose-gold-event__ambient,
+  .rose-gold-map__route,
+  .rose-gold-venue__copy a {
+    animation: none;
+    transition: none;
+  }
+
+  .rose-gold-event-list {
+    animation: none;
+  }
+}
+
+/* Rose Gold Blush motion refinement */
+.rose-gold-events__trigger {
+  display: flex;
+  min-height: 114px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 18px 20px;
+  border-radius: 24px;
+  font-family: 'Cormorant Garamond', serif;
+  text-align: center;
+  transition: box-shadow 240ms ease, transform 240ms ease;
+}
+
+.rose-gold-events__trigger::after {
+  content: none;
+}
+
+.rose-gold-events__trigger.is-open {
+  min-height: 78px;
+}
+
+.rose-gold-events__trigger:hover {
+  box-shadow: 0 16px 36px rgba(139, 84, 54, 0.18);
+}
+
+.rose-gold-events__seal {
+  width: 46px;
+  height: 46px;
+  border-color: rgba(139, 84, 54, 0.42);
+  box-shadow:
+    inset 0 0 0 3px rgba(255, 255, 255, 0.48),
+    0 4px 12px rgba(139, 84, 54, 0.15);
+}
+
+.rose-gold-events__seal-center {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  width: 58px;
+  height: 58px;
+  place-items: center;
+  margin: 22px auto 20px;
+  border: 1px solid rgba(139, 84, 54, 0.48);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 25%, #fffaf5, #d6a58d 76%);
+  box-shadow:
+    inset 0 0 0 4px rgba(255, 255, 255, 0.48),
+    0 7px 20px rgba(139, 84, 54, 0.16);
+  color: #8b5436;
+}
+
+.rose-gold-events__trigger-label {
+  font-size: 1rem;
+}
+
+.rose-gold-events__trigger-hint {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.rose-gold-events__trigger-action {
+  position: absolute;
+  top: 15px;
+  right: 18px;
+  font-size: 1.4rem;
+  line-height: 1;
+  opacity: 0.72;
+}
+
+.rose-gold-events__panel {
+  overflow: hidden;
+  perspective: 1200px;
+}
+
+.rose-gold-event-list {
+  gap: 24px;
+  margin-top: 0;
+  animation: none;
+}
+
+.rose-gold-event {
+  min-height: 370px;
+  border-radius: 26px;
+  box-shadow: 0 14px 34px rgba(111, 71, 54, 0.11);
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.rose-gold-event__ambient {
+  inset: -5%;
+  background-size: cover;
+  animation-name: rose-gold-ambient-float;
+  will-change: transform;
+}
+
+.rose-gold-event__content {
+  display: flex;
+  min-height: inherit;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 38px 30px;
+}
+
+.rose-gold-venue {
+  width: 100%;
+  margin-top: auto;
+  padding-top: 24px;
+}
+
+.rose-gold-map {
+  height: 198px;
+  border-radius: 18px;
+  background: #eee7df;
+  box-shadow: 0 8px 22px rgba(111, 71, 54, 0.12);
+}
+
+.rose-gold-map iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  pointer-events: none;
+}
+
+.rose-gold-map__link {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px;
+  background: linear-gradient(180deg, transparent 55%, rgba(57, 47, 42, 0.38));
+  color: #fffaf7;
+  text-decoration: none;
+}
+
+.rose-gold-map__link span {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px;
+  border: 1px solid rgba(255, 250, 247, 0.66);
+  border-radius: 999px;
+  background: rgba(67, 48, 40, 0.78);
+  font-family: 'Playfair Display', serif;
+  font-size: 0.84rem;
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+}
+
+.rose-gold-map__link:hover span {
+  background: #8b5436;
+}
+
+.rose-gold-map__link:focus-visible {
+  outline: 3px solid #fffaf7;
+  outline-offset: -6px;
+}
+
+@keyframes rose-gold-ambient-float {
+  from { transform: translate3d(-1.5%, 0, 0) scale(1); }
+  to { transform: translate3d(1.5%, -1%, 0) scale(1.04); }
+}
+
+@media (max-width: 360px) {
+  .rose-gold-events__trigger {
+    padding-inline: 16px;
+  }
+
+  .rose-gold-events__seal {
+    width: 42px;
+    height: 42px;
+  }
+
+  .rose-gold-event__content {
+    padding: 34px 21px;
+  }
+
+  .rose-gold-map {
+    height: 180px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rose-gold-events__trigger,
+  .rose-gold-event__ambient,
+  .rose-gold-map__link,
+  .rose-gold-map__link span {
+    animation: none;
+    transition: none;
+  }
+
+  .rose-gold-event,
+  .rose-gold-event__ambient {
+    will-change: auto;
+  }
+}
+
+/* Royal Elegance: ivory, evergreen, and antique gold event story */
+.royal-elegance-events .rose-gold-events__heading,
+.royal-elegance-events .rose-gold-event__eyebrow,
+.royal-elegance-events .rose-gold-event__label {
+  color: #765719;
+}
+
+.royal-elegance-events .rose-gold-events__intro {
+  max-width: 36ch;
+  margin-inline: auto;
+  line-height: 1.7;
+}
+
+.royal-elegance-events .rose-gold-events__trigger {
+  min-height: 142px;
+  border: 1px solid #b99a57 !important;
+  border-radius: 14px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(209, 185, 121, .16), transparent 65%),
+    #f9f4e8 !important;
+  box-shadow: inset 0 0 0 5px rgba(185, 154, 87, .12), 0 14px 34px rgba(26, 62, 42, .1);
+  color: #765719 !important;
+}
+
+.royal-elegance-events .rose-gold-events__seal,
+.royal-elegance-events .rose-gold-events__seal-center {
+  border-color: #b99a57;
+  background: radial-gradient(circle at 35% 25%, #fffdf5, #d9c58c 78%);
+  color: #765719;
+}
+
+.royal-elegance-events .rose-gold-events__trigger-label {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  letter-spacing: .045em;
+}
+
+.royal-elegance-events .rose-gold-events__trigger-hint {
+  color: #6e715e;
+}
+
+.royal-elegance-events .rose-gold-event-list {
+  gap: 28px;
+  margin-top: 28px;
+  animation: royal-story-arrive 760ms cubic-bezier(.2,.8,.2,1) both;
+}
+
+.royal-elegance-events .rose-gold-event {
+  min-height: 360px;
+  border: 1px solid rgba(185, 154, 87, .62);
+  border-radius: 16px;
+  background: #f7f1e2;
+  box-shadow: 0 20px 50px rgba(25, 54, 38, .11);
+}
+
+.royal-elegance-events .rose-gold-event::after {
+  inset: 10px;
+  border: 1px solid rgba(185, 154, 87, .45);
+  border-radius: 8px;
+}
+
+.royal-elegance-events .rose-gold-event__ambient {
+  opacity: .92;
+  animation: royal-scene-drift 18s ease-in-out infinite alternate;
+}
+
+.royal-elegance-events .rose-gold-event--mehndi .rose-gold-event__ambient {
+  background-image:
+    linear-gradient(rgba(248, 243, 230, .08), rgba(248, 243, 230, .08)),
+    url("/events/mehndi.webp"),
+    repeating-radial-gradient(ellipse at 100% 0%, transparent 0 14px, rgba(185,154,87,.12) 15px 16px, transparent 17px 30px),
+    radial-gradient(ellipse at 90% 8%, rgba(176,132,63,.27), transparent 38%),
+    linear-gradient(135deg, #f8f3e6, #e8e1c6 60%, #f8f2e4);
+  background-position: center;
+  background-size: cover;
+}
+
+.royal-elegance-events .rose-gold-event--baraat .rose-gold-event__ambient {
+  background-image:
+    linear-gradient(rgba(248, 243, 230, .06), rgba(248, 243, 230, .06)),
+    url("/events/baraat.webp"),
+    repeating-linear-gradient(90deg, transparent 0 32px, rgba(23,77,55,.055) 33px 34px),
+    radial-gradient(ellipse at 50% 0%, rgba(185,154,87,.34), transparent 45%),
+    linear-gradient(120deg, #f8f3e6, #e6e0cd 58%, #f6f0df);
+  background-position: center;
+  background-size: cover;
+}
+
+.royal-elegance-events .rose-gold-event--walima .rose-gold-event__ambient {
+  background-image:
+    linear-gradient(rgba(248, 243, 230, .08), rgba(248, 243, 230, .08)),
+    url("/events/walima.webp"),
+    radial-gradient(circle at 14% 16%, rgba(185,154,87,.42) 0 1px, transparent 2px),
+    radial-gradient(circle at 82% 24%, rgba(185,154,87,.38) 0 1.5px, transparent 2.5px),
+    radial-gradient(ellipse at 50% 0%, rgba(23,77,55,.17), transparent 52%),
+    linear-gradient(135deg, #f8f3e6, #e9e1cb 55%, #f8f2e4);
+  background-position: center;
+  background-size: cover;
+}
+
+.royal-elegance-events .rose-gold-event__eyebrow {
+  letter-spacing: .2em;
+}
+
+.royal-elegance-events .rose-gold-event h3 {
+  color: #765719;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.25rem, 9vw, 3.2rem);
+  font-weight: 600;
+}
+
+.royal-elegance-events .rose-gold-event__date,
+.royal-elegance-events .rose-gold-event__time {
+  color: #6f5316;
+}
+
+.royal-elegance-events .rose-gold-event__description {
+  color: #53594b;
+  font-size: 1.12rem;
+}
+
+.royal-elegance-events .rose-gold-venue {
+  border-color: rgba(185,154,87,.48);
+}
+
+.royal-elegance-events .rose-gold-map {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(185,154,87,.55);
+  background: #183f30;
+}
+
+.royal-venue-art {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 100%, rgba(211,179,104,.2), transparent 56%),
+    linear-gradient(155deg, #173d2e, #25563d 58%, #102f25);
+}
+
+.royal-venue-art__moon {
+  position: absolute;
+  top: 18%;
+  right: 17%;
+  width: 34px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #e7d39b;
+  box-shadow: 0 0 28px rgba(231,211,155,.36);
+}
+
+.royal-venue-art__star {
+  position: absolute;
+  color: #e7d39b;
+  animation: royal-star-glint 3.8s ease-in-out infinite alternate;
+}
+
+.royal-venue-art__star--one { top: 20%; left: 24%; font-size: 20px; }
+.royal-venue-art__star--two { top: 37%; right: 32%; font-size: 14px; animation-delay: -1.4s; }
+
+.royal-venue-art__hall {
+  position: absolute;
+  right: 14%;
+  bottom: 22%;
+  left: 14%;
+  height: 53%;
+}
+
+.royal-venue-art__roof {
+  position: absolute;
+  bottom: 55%;
+  left: 3%;
+  width: 94%;
+  height: 42%;
+  border: 1px solid #d4bd7c;
+  background: linear-gradient(160deg, #d4bd7c, #846c3b);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.royal-venue-art__dome {
+  position: absolute;
+  z-index: 1;
+  top: -4%;
+  left: 42%;
+  width: 16%;
+  height: 25%;
+  border: 1px solid #e6d6a6;
+  border-radius: 100% 100% 0 0;
+  background: #c3a75e;
+}
+
+.royal-venue-art__facade {
+  position: absolute;
+  right: 12%;
+  bottom: 0;
+  left: 12%;
+  display: flex;
+  height: 62%;
+  justify-content: space-evenly;
+  align-items: flex-end;
+  padding: 8% 4% 0;
+  border: 1px solid #d4bd7c;
+  background: linear-gradient(#d4bd7c, #987d43);
+}
+
+.royal-venue-art__facade i {
+  width: 11%;
+  height: 68%;
+  border: 1px solid rgba(255,238,185,.8);
+  border-radius: 50% 50% 0 0;
+  background: linear-gradient(#f8e7b6, #755d35);
+  box-shadow: 0 0 12px rgba(255,226,159,.3);
+}
+
+.royal-venue-art__path {
+  position: absolute;
+  right: 37%;
+  bottom: -25%;
+  left: 37%;
+  height: 50%;
+  border-radius: 50% 50% 0 0;
+  background: linear-gradient(#b99a57, rgba(185,154,87,0));
+}
+
+.royal-venue-art__caption {
+  position: absolute;
+  bottom: 13%;
+  left: 0;
+  width: 100%;
+  color: #fff8e4;
+  font: 11px 'Playfair Display', serif;
+  letter-spacing: .18em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.royal-elegance-events .rose-gold-map__link {
+  align-items: flex-end;
+  background: linear-gradient(180deg, transparent 55%, rgba(5,22,15,.65));
+}
+
+.royal-elegance-events .rose-gold-map__link span {
+  border-color: #e5d29a;
+  background: rgba(20,62,43,.88);
+}
+
+.royal-elegance-events .rose-gold-map__link:hover span {
+  background: #2c6848;
+}
+
+.royal-elegance-events .rose-gold-events__panel {
+  transform-origin: top center;
+}
+
+.royal-elegance-events .rose-gold-events__seal-center {
+  animation: royal-seal-arrive 720ms cubic-bezier(.2,.8,.2,1) both;
+}
+
+.royal-elegance-events + * {
+  scroll-margin-top: 2rem;
+}
+
+@keyframes royal-story-arrive {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes royal-scene-drift {
+  from { transform: translate3d(-.7%,0,0) scale(1); }
+  to { transform: translate3d(.7%,-.4%,0) scale(1.025); }
+}
+
+@keyframes royal-star-glint {
+  from { opacity: .48; transform: scale(.9); }
+  to { opacity: 1; transform: scale(1.12); }
+}
+
+@keyframes royal-seal-arrive {
+  from { opacity: 0; transform: translateY(-12px) rotate(-12deg) scale(.86); }
+  to { opacity: 1; transform: translateY(0) rotate(0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .royal-elegance-events .rose-gold-event-list,
+  .royal-elegance-events .rose-gold-event__ambient,
+  .royal-venue-art__star,
+  .royal-elegance-events .rose-gold-events__seal-center {
+    animation: none;
+  }
+}
+
+.rose-gold-countdown > div:first-child > div:last-child {
+  display: none;
+}
+
+.rose-gold-countdown > div:first-child h2 {
+  margin-bottom: 0;
+}
+
+.rose-gold-countdown__units {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 20px;
+  padding: 16px 0 13px;
+  border-block: 1px solid rgba(166, 108, 82, 0.28);
+}
+
+.rose-gold-countdown__unit {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.rose-gold-countdown__unit + .rose-gold-countdown__unit::before {
+  position: absolute;
+  top: 15%;
+  bottom: 15%;
+  left: 0;
+  border-left: 1px solid rgba(166, 108, 82, 0.22);
+  content: "";
+}
+
+.rose-gold-countdown__value {
+  color: #74462f;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.55rem, 7vw, 2.15rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.rose-gold-countdown__label {
+  color: #967465;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(0.52rem, 1.8vw, 0.64rem);
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.rose-gold-preview-toggle {
+  position: fixed;
+  z-index: 60;
+  right: 8px;
+  bottom: max(8px, env(safe-area-inset-bottom));
+  left: 8px;
+  display: flex;
+  width: max-content;
+  max-width: calc(100vw - 16px);
+  justify-content: center;
+  gap: 3px;
+  margin-inline: auto;
+  padding: 4px;
+  overflow-x: auto;
+  border: 1px solid rgba(77, 69, 64, 0.18);
+  border-radius: 999px;
+  background: rgba(247, 247, 246, 0.97);
+  box-shadow: 0 2px 10px rgba(35, 31, 28, 0.12);
+  font-family: system-ui, sans-serif;
+  scrollbar-width: none;
+}
+
+.rose-gold-preview-toggle::-webkit-scrollbar {
+  display: none;
+}
+
+.rose-gold-preview-toggle button {
+  flex: 0 0 auto;
+  min-height: 32px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #4d4945;
+  font: inherit;
+  font-size: 0.7rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.rose-gold-preview-toggle button[aria-pressed="true"] {
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(35, 31, 28, 0.15);
+  color: #272421;
+}
+
+.rose-gold-preview-toggle button:focus-visible {
+  outline: 2px solid #8b5436;
+  outline-offset: 1px;
+}

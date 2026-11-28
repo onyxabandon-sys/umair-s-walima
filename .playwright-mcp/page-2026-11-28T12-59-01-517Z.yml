@@ -1,0 +1,17 @@
+- generic [ref=e2]:
+  - generic [ref=e3]:
+    - generic [ref=e4] [cursor=pointer]
+    - generic:
+      - generic:
+        - paragraph: With the blessings of Allah Almighty
+        - generic: ♥
+        - heading "Muhammad Umair Arif" [level=1]
+        - paragraph: "&"
+        - heading "Daughter of" [level=1]
+        - paragraph: Basharat Ali
+    - generic: SCROLL
+  - group "Dev data preview" [ref=e5]:
+    - button "Demo data" [pressed] [ref=e6] [cursor=pointer]
+    - button "Worst case" [ref=e7] [cursor=pointer]
+    - button "Empty" [ref=e8] [cursor=pointer]
+    - button "One" [ref=e9] [cursor=pointer]
