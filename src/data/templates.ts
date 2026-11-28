@@ -255,5 +255,6 @@ export const templates: Template[] = [
 
 /* ========== SINGLE GETTER ========== */
 export function getTemplate(id: TemplateId): Template | undefined {
+  if (id !== "royal-elegance") return undefined;
   return templates.find((t) => t.id === id);
 }
