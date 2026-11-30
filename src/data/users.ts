@@ -12,7 +12,7 @@ const royalEleganceInvitation: InvitationData = {
     fatherName: "Basharat Ali",
   },
   tagline: "With the blessings of Allah Almighty",
-  date: "2027-01-07",
+  date: "2027-01-08",
   time: "22:00",
   venue: {
     name: "Atlantis Banquet",
@@ -23,7 +23,7 @@ const royalEleganceInvitation: InvitationData = {
   programTimeline: [
     {
       title: "Walima",
-      date: "Thursday, 7 January 2027",
+      date: "Friday, 8 January 2027",
       time: "10:00 PM",
       description: "Join us for dinner as we celebrate the newlyweds.",
     },
