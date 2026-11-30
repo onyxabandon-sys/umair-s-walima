@@ -18,23 +18,9 @@ const royalEleganceInvitation: InvitationData = {
     name: "Atlantis Banquet",
     address: "Crossing Korangi, Karachi",
     mapsUrl:
-      "https://www.google.com/maps/search/?api=1&query=Atlantis+Banquet%2C+Crossing+Korangi%2C+Karachi",
+      "https://www.google.com/maps/dir/?api=1&destination=Atlantis+Banquet%2C+Crossing+Korangi%2C+Karachi",
   },
   programTimeline: [
-    {
-      title: "Mehndi",
-      date: "Tuesday, 5 January 2027",
-      time: "",
-      description:
-        "Join us for an evening of henna, music, and joyful family celebration.",
-    },
-    {
-      title: "Baraat",
-      date: "Wednesday, 6 January 2027",
-      time: "",
-      description:
-        "Celebrate the wedding day as our families come together in love and blessing.",
-    },
     {
       title: "Walima",
       date: "Thursday, 7 January 2027",
@@ -43,8 +29,8 @@ const royalEleganceInvitation: InvitationData = {
     },
   ],
   message:
-    "With the blessings of Allah Almighty, we cordially invite you to join us for the Mehndi, Baraat, and Walima celebrations.",
-  closingMessage: "Your gracious presence will make our celebrations more special.",
+    "With the blessings of Allah Almighty, we cordially invite you to join us for the Walima dinner.",
+  closingMessage: "Your gracious presence will make our celebration more special.",
   contacts: [
     {
       name: "Muhammad Umair",
@@ -55,6 +41,11 @@ const royalEleganceInvitation: InvitationData = {
       name: "Muhammad Uzair",
       relation: "Contact",
       phone: "03432922803",
+    },
+    {
+      name: "Muhammad Zohaib",
+      relation: "Contact",
+      phone: "03120295269",
     },
   ],
 };

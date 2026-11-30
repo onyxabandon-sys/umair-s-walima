@@ -39,40 +39,49 @@ function SparkleMark() {
   );
 }
 
-function IllustratedVenue({
+function VenueMap({
   eventTitle,
   venue,
 }: {
   eventTitle: string;
   venue: InvitationVenue;
 }) {
-  const mapsUrl =
+  const [copyMessage, setCopyMessage] = useState("");
+  const venueQuery = `${venue.name}, ${venue.address}`;
+  const directionsUrl =
     venue.mapsUrl ??
-    `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${venue.name}, ${venue.address}`)}`;
+    `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(venueQuery)}`;
+  const embedUrl = `https://maps.google.com/maps?q=${encodeURIComponent(venueQuery)}&output=embed`;
+
+  const copyAddress = async () => {
+    try {
+      await navigator.clipboard.writeText(venue.address);
+      setCopyMessage("Address copied.");
+    } catch {
+      setCopyMessage("Could not copy. Please select the address and copy it.");
+    }
+  };
+
   return (
     <div className="rose-gold-venue">
       <p className="rose-gold-event__label">{eventTitle} venue</p>
-      <div className="rose-gold-map" aria-label={`Illustration of ${venue.name}`}>
-        <div className="royal-venue-art" aria-hidden="true">
-          <span className="royal-venue-art__moon" />
-          <span className="royal-venue-art__star royal-venue-art__star--one">✦</span>
-          <span className="royal-venue-art__star royal-venue-art__star--two">✧</span>
-          <div className="royal-venue-art__hall">
-            <span className="royal-venue-art__roof" />
-            <span className="royal-venue-art__dome" />
-            <span className="royal-venue-art__facade"><i /><i /><i /><i /><i /></span>
-          </div>
-          <span className="royal-venue-art__path" />
-          <span className="royal-venue-art__caption">A night to remember</span>
-        </div>
+      <div className="rose-gold-map">
+        <iframe
+          src={embedUrl}
+          title={`Google Map showing ${venue.name}, ${venue.address}`}
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+        />
+      </div>
+      <div className="rose-gold-map-actions">
         <a
           className="rose-gold-map__link"
-          href={mapsUrl}
+          href={directionsUrl}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={`Open ${venue.name} in Google Maps`}
+          aria-label={`Get directions to ${venue.name} in Google Maps`}
         >
-          <span>Open in Google Maps</span>
+          <span>Get directions</span>
           <svg
             width="16"
             height="16"
@@ -87,6 +96,16 @@ function IllustratedVenue({
             <path d="M7 17 17 7M8 7h9v9" />
           </svg>
         </a>
+        <button
+          className="rose-gold-map__copy"
+          type="button"
+          onClick={copyAddress}
+        >
+          Copy address
+        </button>
+        <span className="rose-gold-map__feedback" role="status" aria-live="polite">
+          {copyMessage}
+        </span>
       </div>
       <h4>{venue.name}</h4>
       <p className="rose-gold-event__address">{venue.address}</p>
@@ -97,9 +116,11 @@ function IllustratedVenue({
 function ParallaxEventCard({
   event,
   index,
+  showSequenceLabel,
 }: {
   event: InvitationProgramEvent;
   index: number;
+  showSequenceLabel: boolean;
 }) {
   const cardRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
@@ -122,7 +143,9 @@ function ParallaxEventCard({
     >
       <div className="rose-gold-event__ambient" aria-hidden="true" />
       <div className="rose-gold-event__content">
-        <p className="rose-gold-event__eyebrow">Celebration {index + 1}</p>
+        {showSequenceLabel && (
+          <p className="rose-gold-event__eyebrow">Celebration {index + 1}</p>
+        )}
         <h3>{event.title}</h3>
         {event.date && <p className="rose-gold-event__date">{event.date}</p>}
         {event.time && <p className="rose-gold-event__time">{event.time}</p>}
@@ -130,7 +153,7 @@ function ParallaxEventCard({
           <p className="rose-gold-event__description">{event.description}</p>
         )}
         {event.venue && (
-          <IllustratedVenue eventTitle={event.title} venue={event.venue} />
+          <VenueMap eventTitle={event.title} venue={event.venue} />
         )}
       </div>
     </motion.article>
@@ -156,10 +179,18 @@ export function RoseGoldEventDetails({
         className="rose-gold-events__heading"
         style={{ color: theme.accent }}
       >
-        {royal ? "A celebration in three acts" : "Wedding celebrations"}
+        {royal
+          ? events.length === 1
+            ? "Walima celebration"
+            : "A celebration in three acts"
+          : "Wedding celebrations"}
       </h2>
       <p className="rose-gold-events__intro" style={{ color: theme.muted }}>
-        {royal ? "Three gatherings, woven into one unforgettable story." : "Three joyful gatherings, each with its own special moment."}
+        {royal
+          ? events.length === 1
+            ? "Join us for an evening of dinner and celebration."
+            : "Three gatherings, woven into one unforgettable story."
+          : "Three joyful gatherings, each with its own special moment."}
       </p>
 
       <LayoutGroup id="rose-gold-celebrations">
@@ -236,6 +267,7 @@ export function RoseGoldEventDetails({
                       key={`${event.title}-${event.date ?? index}`}
                       event={event}
                       index={index}
+                      showSequenceLabel={events.length > 1}
                     />
                   ))}
                 </div>

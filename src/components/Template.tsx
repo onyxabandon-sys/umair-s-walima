@@ -111,6 +111,22 @@ function getPreviewData(data: InvitationData, mode: PreviewMode): InvitationData
   };
 }
 
+function FavoriteButton() {
+  const [isFavorite, setIsFavorite] = useState(false);
+
+  return (
+    <button
+      className="invitation-favorite"
+      type="button"
+      aria-label={isFavorite ? "Remove invitation from favorites" : "Add invitation to favorites"}
+      aria-pressed={isFavorite}
+      onClick={() => setIsFavorite((current) => !current)}
+    >
+      <span aria-hidden="true">{isFavorite ? "♥" : "♡"}</span>
+    </button>
+  );
+}
+
 export default function Template({ data }: { data: InvitationData }) {
   const tmpl = getTemplate(data.template)!;
   const { theme, revealDelay } = tmpl;
@@ -230,20 +246,8 @@ export default function Template({ data }: { data: InvitationData }) {
         fontFamily: "'Cormorant Garamond', serif",
       }}
     >
-      <style>{`
-          .generic-invitation * { margin: 0; padding: 0; box-sizing: border-box; }
-          .generic-invitation { overflow-x: hidden; }
-          @media (min-width: 768px) {
-            .generic-invitation {
-              max-width: 480px;
-              margin-left: auto;
-              margin-right: auto;
-              box-shadow: 0 0 80px rgba(0,0,0,0.2);
-            }
-          }
-        `}</style>
-
       <div className="generic-invitation">
+        <FavoriteButton />
         {/* Video Intro */}
         <VideoIntro
           videoUrl={tmpl.video}
